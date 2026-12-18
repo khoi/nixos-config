@@ -1,12 +1,6 @@
 { inputs, pkgs, ... }:
 {
-  imports = [
-    inputs.disko.nixosModules.disko
-    inputs.srvos.nixosModules.server
-    inputs.home-manager.nixosModules.home-manager
-    ./hardware-configuration.nix
-    ./disko.nix
-  ];
+  imports = [ inputs.home-manager.nixosModules.home-manager ];
 
   nixpkgs.overlays = [
     (final: _prev: {
@@ -14,14 +8,6 @@
     })
   ];
 
-  boot.loader.grub = {
-    efiSupport = true;
-    efiInstallAsRemovable = true;
-  };
-
-  networking.hostName = "devvm";
-
-  services.qemuGuest.enable = true;
   programs.nix-ld.enable = true;
   programs.fish.enable = true;
 
@@ -39,6 +25,4 @@
     useUserPackages = true;
     users.khoi = import ../home-manager/home.nix;
   };
-
-  system.stateVersion = "26.05";
 }

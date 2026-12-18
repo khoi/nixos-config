@@ -21,10 +21,16 @@
   outputs =
     { nixpkgs, ... }@inputs:
     {
-      nixosConfigurations.devvm = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs; };
-        modules = [ ./nixos/configuration.nix ];
-      };
+      nixosConfigurations = nixpkgs.lib.genAttrs [ "bisko" ] (
+        name:
+        nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs; };
+          modules = [
+            ./hosts/${name}
+            { networking.hostName = name; }
+          ];
+        }
+      );
 
       formatter = nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-darwin" ] (
         system: nixpkgs.legacyPackages.${system}.nixfmt-tree
