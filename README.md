@@ -43,7 +43,7 @@ nix run nixpkgs#nixos-rebuild-ng -- switch --flake .#devvm --target-host khoi@<i
 
 ## SSH keys
 
-`khoi` accepts every key listed at `https://github.com/khoi.keys`, plus the minim5 key in `nixos/configuration.nix`. `flake.lock` pins the GitHub list. After adding or removing a key on GitHub, refresh the pin and update the VM:
+`khoi` accepts every key listed at `https://github.com/khoi.keys`. `flake.lock` pins the GitHub list. After adding or removing a key on GitHub, refresh the pin and update the VM:
 
 ```sh
 nix flake update github-keys
