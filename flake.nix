@@ -13,6 +13,9 @@
 
     srvos.url = "github:nix-community/srvos";
     srvos.inputs.nixpkgs.follows = "nixpkgs";
+
+    github-keys.url = "file+https://github.com/khoi.keys";
+    github-keys.flake = false;
   };
 
   outputs =

@@ -29,6 +29,7 @@
     isNormalUser = true;
     extraGroups = [ "wheel" ];
     shell = pkgs.fish;
+    openssh.authorizedKeys.keyFiles = [ inputs.github-keys ];
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIclTKSJwDZcHbd4T9JnYok6DoavCrCRsCa1xQ1mVIPs Cubicle minim5"
     ];
