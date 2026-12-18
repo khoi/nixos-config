@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: NixOS/nix-installer-action@v1
+      - run: nix fmt -- --ci
+      - run: nix flake check --all-systems --no-build
+      - run: |
+          for host in $(nix eval --raw .#nixosConfigurations --apply 'c: toString (builtins.attrNames c)'); do
+            nix build --print-build-logs ".#nixosConfigurations.$host.config.system.build.toplevel"
+          done
