@@ -16,6 +16,10 @@
 
     github-keys.url = "file+https://github.com/khoi.keys";
     github-keys.flake = false;
+
+    llm-agents.url = "github:numtide/llm-agents.nix";
+
+    rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
   };
 
   outputs =
