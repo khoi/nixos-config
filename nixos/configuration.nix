@@ -1,23 +1,17 @@
-{
-  inputs,
-  modulesPath,
-  pkgs,
-  ...
-}:
+{ inputs, pkgs, ... }:
 {
   imports = [
-    (modulesPath + "/profiles/qemu-guest.nix")
     inputs.disko.nixosModules.disko
     inputs.srvos.nixosModules.server
     inputs.home-manager.nixosModules.home-manager
+    ./hardware-configuration.nix
     ./disko.nix
   ];
 
-  nixpkgs.hostPlatform = "x86_64-linux";
   nixpkgs.overlays = [
-    (final: _prev: {
-      unstable = inputs.nixpkgs-unstable.legacyPackages.${final.stdenv.hostPlatform.system};
-    })
+    inputs.self.overlays.additions
+    inputs.self.overlays.modifications
+    inputs.self.overlays.unstable-packages
   ];
 
   boot.loader.grub = {
@@ -40,10 +34,12 @@
     ];
   };
 
+  services.openssh.settings.PermitRootLogin = "no";
+
   home-manager = {
     useGlobalPkgs = true;
     useUserPackages = true;
-    users.khoi = import ../../home/khoi.nix;
+    users.khoi = import ../home-manager/home.nix;
   };
 
   system.stateVersion = "26.05";

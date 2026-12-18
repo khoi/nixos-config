@@ -4,7 +4,7 @@
     ripgrep
     fd
     jq
-    unstable.neovim
+    unstablePkgs.neovim
   ];
 
   programs.git = {
